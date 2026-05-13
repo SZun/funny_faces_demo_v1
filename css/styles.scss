@@ -1,0 +1,572 @@
+// ============================================================
+// Funny Faces — Material Design 3 Theme
+// ============================================================
+
+// ------------------------------------------------------------------
+// M3 Color Tokens (Dark Theme)
+// ------------------------------------------------------------------
+$md-primary: #00BFA5;
+$md-on-primary: #00382E;
+$md-primary-container: #005047;
+$md-secondary: #FFB300;
+$md-on-secondary: #412D00;
+$md-error: #FF5252;
+$md-on-error: #601410;
+$md-error-container: #8C1D18;
+$md-surface: #1C1B1F;
+$md-surface-dim: #141318;
+$md-surface-container: #2B2930;
+$md-surface-container-low: #211F24;
+$md-surface-container-high: #36343B;
+$md-on-surface: #E6E1E5;
+$md-on-surface-variant: #CAC4D0;
+$md-outline: #938F99;
+$md-outline-variant: #49454F;
+
+// M3 Elevation Shadows
+$md-elevation-1: 0 1px 3px 0 rgba(0, 0, 0, 0.30), 0 1px 2px 0 rgba(0, 0, 0, 0.20);
+$md-elevation-2: 0 2px 6px 0 rgba(0, 0, 0, 0.30), 0 1px 2px 0 rgba(0, 0, 0, 0.15);
+$md-elevation-3: 0 4px 8px 0 rgba(0, 0, 0, 0.30), 0 2px 4px 0 rgba(0, 0, 0, 0.20);
+$md-elevation-4: 0 6px 12px 0 rgba(0, 0, 0, 0.30), 0 3px 6px 0 rgba(0, 0, 0, 0.20);
+$md-elevation-5: 0 8px 24px 0 rgba(0, 0, 0, 0.40), 0 4px 8px 0 rgba(0, 0, 0, 0.20);
+
+// M3 Shape
+$shape-xs: 4px;
+$shape-sm: 8px;
+$shape-md: 12px;
+$shape-lg: 16px;
+$shape-xl: 28px;
+$shape-full: 9999px;
+
+// Safe areas
+$safe-top: env(safe-area-inset-top, 0px);
+$safe-bottom: env(safe-area-inset-bottom, 0px);
+$safe-left: env(safe-area-inset-left, 0px);
+$safe-right: env(safe-area-inset-right, 0px);
+
+// M3 Motion Curves
+$motion-standard: cubic-bezier(0.2, 0, 0, 1);
+$motion-emphasized: cubic-bezier(0.4, 0, 0.2, 1);
+$motion-decelerated: cubic-bezier(0, 0, 0.2, 1);
+$motion-accelerated: cubic-bezier(0.4, 0, 1, 1);
+
+// Drawer width
+$drawer-width: 70vw;
+
+// ------------------------------------------------------------------
+// Reset & Base
+// ------------------------------------------------------------------
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: $md-surface;
+    color: $md-on-surface;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    padding-top: $safe-top;
+    padding-bottom: $safe-bottom;
+    padding-left: $safe-left;
+    padding-right: $safe-right;
+    letter-spacing: 0.01em;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+// ------------------------------------------------------------------
+// M3 Hamburger Menu Toggle
+// ------------------------------------------------------------------
+.menu-toggle {
+    position: fixed;
+    top: calc(12px + $safe-top);
+    left: calc(12px + $safe-left);
+    z-index: 100;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: $shape-full;
+    background-color: $md-surface-container-high;
+    color: $md-on-surface;
+    cursor: pointer;
+    outline: none;
+    touch-action: manipulation;
+    transition: background-color 0.15s $motion-standard, transform 0.15s $motion-standard;
+    box-shadow: $md-elevation-2;
+
+    &:active {
+        background-color: $md-surface-container;
+        transform: scale(0.92);
+    }
+}
+
+// ------------------------------------------------------------------
+// Drawer Overlay
+// ------------------------------------------------------------------
+.drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s $motion-standard, visibility 0.25s $motion-standard;
+
+    &--visible {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+// ------------------------------------------------------------------
+// Drawer Menu (M3 Navigation Drawer)
+// ------------------------------------------------------------------
+.drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 300;
+    width: $drawer-width;
+    max-width: 320px;
+    height: 100%;
+    padding-top: calc(64px + $safe-top);
+    padding-left: calc(12px + $safe-left);
+    padding-right: 12px;
+    background-color: $md-surface-container;
+    box-shadow: $md-elevation-5;
+    transform: translateX(-100%);
+    transition: transform 0.25s $motion-standard;
+
+    &--open {
+        transform: translateX(0);
+    }
+
+    &__list {
+        list-style: none;
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        border-radius: $shape-xl;
+        color: $md-on-surface;
+        transition: background-color 0.15s $motion-standard;
+
+        &:active {
+            background-color: rgba($md-on-surface, 0.08);
+        }
+
+        &--active {
+            color: $md-primary;
+            background-color: rgba($md-primary, 0.12);
+        }
+    }
+
+    li + li {
+        margin-top: 4px;
+    }
+}
+
+// ------------------------------------------------------------------
+// Main Content Area
+// ------------------------------------------------------------------
+#content {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: $md-surface;
+}
+
+// ------------------------------------------------------------------
+// FACE PAGE — Swipe Card
+// ------------------------------------------------------------------
+.face-page {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    background: linear-gradient(180deg, $md-surface-dim 0%, $md-surface 100%);
+}
+
+.swipe-card {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 3 / 4;
+    max-height: 85vh;
+    background-color: $md-surface-container-high;
+    border-radius: $shape-md;
+    box-shadow: $md-elevation-3;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    border: 1px solid rgba($md-on-surface, 0.06);
+
+    &--swiping {
+        cursor: grabbing;
+        transition: none !important;
+        box-shadow: $md-elevation-4;
+    }
+
+    &--swiping-right {
+        .swipe-card__overlay {
+            background-color: rgba($md-primary, 0.18);
+        }
+        .swipe-card__label--right {
+            opacity: 1;
+        }
+    }
+
+    &--swiping-left {
+        .swipe-card__overlay {
+            background-color: rgba($md-error, 0.18);
+        }
+        .swipe-card__label--left {
+            opacity: 1;
+        }
+    }
+
+    &--swiped-right {
+        transform: translateX(150%) rotate(30deg) !important;
+        opacity: 0 !important;
+    }
+
+    &--swiped-left {
+        transform: translateX(-150%) rotate(-30deg) !important;
+        opacity: 0 !important;
+    }
+
+    &__overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+        transition: background-color 0.1s $motion-standard;
+    }
+
+    // ------------------------------------------------------------------
+    // Centered swipe label (M3 pill)
+    // ------------------------------------------------------------------
+    &__label {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 3;
+        padding: 20px 32px;
+        border-radius: $shape-lg;
+        opacity: 0;
+        transition: opacity 0.12s $motion-standard, transform 0.12s $motion-standard;
+        pointer-events: none;
+        user-select: none;
+        white-space: nowrap;
+        background-color: rgba($md-surface-container, 0.88);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: $md-elevation-2;
+        line-height: 1;
+
+        &--left {
+            color: $md-error;
+        }
+
+        &--right {
+            color: $md-primary;
+        }
+    }
+
+    // Centered swipe icon + text inside the label pill
+    .swipe-label-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .swipe-icon {
+        font-size: 2.5rem;
+        display: block;
+    }
+
+    .swipe-label-text {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        display: block;
+    }
+
+    // Bottom thumb icon
+    .thumb-icon {
+        font-size: 1.5rem;
+        display: block;
+    }
+
+    &__image {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    // ------------------------------------------------------------------
+    // Bottom thumb icons (M3 icon chip style)
+    // ------------------------------------------------------------------
+    &__thumbs {
+        position: absolute;
+        bottom: 16px;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 20px;
+        z-index: 4;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    &__thumb {
+        font-size: 1.75rem;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: $shape-full;
+        background-color: rgba($md-surface-container, 0.75);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        box-shadow: $md-elevation-1;
+        opacity: 0.9;
+
+        &--left {
+            color: $md-error;
+        }
+
+        &--right {
+            color: $md-primary;
+        }
+    }
+}
+
+// ------------------------------------------------------------------
+// LEADERBOARD PAGE
+// ------------------------------------------------------------------
+.leaderboard-page {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: calc(64px + $safe-top) 16px $safe-bottom;
+    background-color: $md-surface;
+
+    &__header {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin-bottom: 20px;
+        color: $md-on-surface;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 16px;
+        border-radius: $shape-md;
+        background-color: $md-surface-container;
+        box-shadow: $md-elevation-1;
+        transition: background-color 0.15s $motion-standard;
+        border: 1px solid transparent;
+
+        &:active {
+            background-color: $md-surface-container-high;
+        }
+
+        &--boring {
+            border-color: rgba($md-error, 0.3);
+            background-color: rgba($md-error-container, 0.15);
+
+            &:active {
+                background-color: rgba($md-error-container, 0.25);
+            }
+        }
+    }
+
+    &__rank {
+        font-size: 1rem;
+        font-weight: 700;
+        color: $md-primary;
+        min-width: 32px;
+        text-align: center;
+        letter-spacing: 0.02em;
+    }
+
+    &__thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: $shape-sm;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    &__info {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__name {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: $md-on-surface-variant;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        letter-spacing: 0.01em;
+    }
+
+    &__score {
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+
+        &--positive {
+            color: $md-secondary;
+        }
+
+        &--negative {
+            color: $md-error;
+        }
+    }
+}
+
+// ------------------------------------------------------------------
+// DETAIL PAGE (Full Screen Image)
+// ------------------------------------------------------------------
+.detail-page {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    padding-bottom: $safe-bottom;
+
+    &__back {
+        position: fixed;
+        top: calc(12px + $safe-top);
+        left: calc(68px + $safe-left);
+        z-index: 110;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: $md-on-surface;
+        background-color: rgba($md-surface-container-high, 0.85);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: none;
+        border-radius: $shape-full;
+        box-shadow: $md-elevation-2;
+        cursor: pointer;
+        transition: background-color 0.15s $motion-standard, transform 0.15s $motion-standard;
+        text-decoration: none;
+
+        &:active {
+            background-color: rgba($md-surface-container-high, 0.95);
+            transform: scale(0.92);
+        }
+    }
+
+    &__image {
+        width: 100%;
+        height: auto;
+        max-height: 85vh;
+        object-fit: contain;
+        display: block;
+    }
+
+    &__caption {
+        position: fixed;
+        bottom: calc(16px + $safe-bottom);
+        left: 16px;
+        right: 16px;
+        text-align: center;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        color: rgba($md-on-surface, 0.6);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+// ------------------------------------------------------------------
+// Scrollbar styling (leaderboard)
+// ------------------------------------------------------------------
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: $md-outline-variant;
+    border-radius: $shape-full;
+}
+
+// ------------------------------------------------------------------
+// Utility: prevent body scroll when drawer is open
+// ------------------------------------------------------------------
+body.drawer-open {
+    overflow: hidden;
+}
